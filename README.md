@@ -13,7 +13,6 @@ You need Node.js 22.
 ```bash
 git clone https://github.com/MasterBeak/allentv.git
 cd allentv
-node scripts/restore.mjs
 npm install
 npm run dev
 ```
