@@ -208,7 +208,7 @@ test("snapshotOgIdentity stamps banner from public/x-banner.jpg", () => {
 });
 
 test("emits x:game:image for a public host when site.banner is set", () => {
-  const html = "<html><head><meta property=\\"x:game:image\\" content=\\"old\\"></head></html>";
+  const html = "<html><head><meta property=\"x:game:image\" content=\"old\"></head></html>";
   const out = injectGrokPwaHead(html, {
     host: "wild-race.grok.me",
     site: { title: "Wild Race", type: "x:game", card: "custom", banner: "/x-banner.jpg" },
