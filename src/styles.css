@@ -1,0 +1,310 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0c0b09;
+  --color-bg-elev: #16140f;
+  --color-surface: #221f19;
+  --color-fg: #f4efe6;
+  --color-muted: #a39c90;
+  --color-accent: #e2b15a;
+  --color-accent-ink: #2a1d08;
+  --color-line: #342f28;
+  --font-sans: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --radius-card: 1rem;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    background: var(--color-bg);
+    color: var(--color-fg);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    font-family: var(--font-sans);
+    background: var(--color-bg);
+    color: var(--color-fg);
+    line-height: 1.5;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+
+  [data-focus]:focus {
+    outline: none;
+  }
+
+  [data-focus]:focus-visible,
+  [data-focus].remote-focus {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+.hero {
+  position: relative;
+  min-height: 34rem;
+  overflow: hidden;
+}
+
+.hero-scrim {
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--color-bg) 94%, transparent) 0%,
+      color-mix(in oklab, var(--color-bg) 62%, transparent) 46%,
+      transparent 74%
+    ),
+    linear-gradient(to top, var(--color-bg) 0%, transparent 32%);
+}
+
+.poster-card {
+  position: relative;
+  display: block;
+  width: 11.25rem;
+  aspect-ratio: 2 / 3;
+  flex: none;
+  overflow: hidden;
+  border-radius: 0.7rem;
+  background: var(--color-surface);
+  scroll-snap-align: start;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.poster-card.poster-fill {
+  width: 100%;
+}
+
+.hero-copy {
+  position: relative;
+  display: flex;
+  min-height: 34rem;
+  max-width: 48rem;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 2.5rem;
+  padding-top: 6rem;
+}
+
+.poster-card:focus-visible,
+.poster-card:hover {
+  transform: translateY(-4px);
+  z-index: 1;
+}
+
+.poster-scrim {
+  background: linear-gradient(
+    to top,
+    color-mix(in oklab, var(--color-bg) 94%, transparent) 0%,
+    color-mix(in oklab, var(--color-bg) 35%, transparent) 46%,
+    transparent 68%
+  );
+}
+
+.row-scroller {
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.row-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 3rem;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: transform 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--color-accent) 86%, white);
+}
+
+.btn-ghost {
+  background: color-mix(in oklab, var(--color-fg) 12%, transparent);
+  color: var(--color-fg);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--color-fg) 20%, transparent);
+}
+
+.btn-line {
+  background: transparent;
+  color: var(--color-fg);
+  border-color: var(--color-line);
+}
+
+.btn-line:hover:not(:disabled) {
+  border-color: var(--color-muted);
+}
+
+.icon-pair {
+  display: grid;
+}
+
+.icon-pair > svg {
+  grid-area: 1 / 1;
+}
+
+.icon-swap {
+  transition: opacity 300ms ease, transform 300ms ease, filter 300ms ease;
+}
+
+.icon-in {
+  opacity: 1;
+  transform: scale(1);
+  filter: none;
+}
+
+.icon-out {
+  opacity: 0;
+  transform: scale(0.25);
+  filter: blur(4px);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.rise {
+  animation: rise 480ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.rise-2 { animation-delay: 80ms; }
+.rise-3 { animation-delay: 160ms; }
+
+.picker-main {
+  padding-bottom: 9rem;
+}
+
+.service-card {
+  scroll-margin-bottom: 7rem;
+  border-radius: 1.25rem;
+  padding: 0.75rem;
+}
+
+.service-mark {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 0.5rem;
+}
+
+.service-logo {
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 0.95rem;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+}
+
+.welcome-logos .service-logo {
+  width: 3.25rem;
+  height: 3.25rem;
+}
+
+@media (min-width: 768px) {
+  .welcome-logos .service-logo {
+    width: 4.25rem;
+    height: 4.25rem;
+    border-radius: 1.15rem;
+  }
+}
+
+.service-card .service-logo {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 0.5rem;
+}
+
+.logo-netflix { background: #e50914; color: #fff; }
+.logo-disney { background: linear-gradient(180deg, #1d4ed8 0%, #0a1d5c 70%); color: #fff; }
+.logo-hulu { background: #1ce783; color: #0a1f12; }
+.logo-max { background: linear-gradient(145deg, #2f3bff 0%, #7a2bff 58%, #e24bff 100%); color: #fff; }
+.logo-prime { background: #11181f; color: #00a8e1; }
+.logo-apple { background: #000; color: #fff; }
+.logo-peacock { background: #000; color: #fff; }
+.logo-paramount { background: #0064ff; color: #fff; }
+.logo-crunchyroll { background: #f47521; color: #fff; }
+
+.page-pad {
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .hero { min-height: 42rem; }
+  .hero-copy { min-height: 42rem; }
+  .poster-card { width: 13.25rem; }
+  .page-pad {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .page-pad {
+    padding-left: 3.5rem;
+    padding-right: 3.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .rise-2, .rise-3 { animation: none; }
+  .poster-card,
+  .btn,
+  .icon-swap {
+    transition: none;
+  }
+}
