@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.output/
+.vercel/
+.tanstack/
+screenshots/
+artifacts/
+*.log
+.DS_Store
+public/media/*.jpg
+public/og.jpg
