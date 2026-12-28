@@ -70,12 +70,11 @@ Requirements: Node.js 22, npm, a computer that can stay on, and the TV on the sa
 ```bash
 git clone https://github.com/MasterBeak/allentv.git
 cd allentv
-node scripts/restore.mjs
 npm install
 npm run dev
 ```
 
-`node scripts/restore.mjs` unpacks the app from `payload/`. Run it once, before `npm install`. If `payload/` is already gone, the source is restored and you can skip that step.
+Ignore a `payload/` folder if you see one. It is not part of setup.
 
 The app listens on port 8080. Find the computer's address and open it on the TV:
 
@@ -93,7 +92,7 @@ http://192.168.x.x:8080
 
 Leave the terminal running while you watch. `npm run dev` is the supported way to reach the TV. Do not bind the server to loopback only.
 
-Posters ship inside the restore archive. If a poster is missing after restore, the file was not in `public/media`. Do not invent a new one.
+Poster images live in `public/media`. If a poster file is missing, the shelf still runs. Do not swap a Play link for a search URL when `src/data/watch-links.ts` has that title.
 
 ## On an LG TV
 
