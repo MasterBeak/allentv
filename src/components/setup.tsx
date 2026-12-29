@@ -84,7 +84,6 @@ function Welcome({ onNext }: { onNext: () => void }) {
 export function SignInFlow() {
   const services = useLibrary((state) => state.services);
   const signedIn = useLibrary((state) => state.signedIn ?? []);
-  const signinOpened = useLibrary((state) => state.signinOpened ?? []);
   const confirm = useLibrary((state) => state.confirmSignedIn);
   const markOpened = useLibrary((state) => state.markSigninOpened);
   const finish = useLibrary((state) => state.finishSetup);
@@ -92,7 +91,6 @@ export function SignInFlow() {
   const pending = services.filter((id) => !signedIn.includes(id));
   const currentId = pending[0];
   const service = currentId ? serviceById(currentId) : null;
-  const opened = currentId ? signinOpened.includes(currentId) : false;
   const place = signedIn.filter((id) => services.includes(id)).length + 1;
 
   useEffect(() => {
@@ -101,8 +99,8 @@ export function SignInFlow() {
 
   useEffect(() => {
     if (!currentId) return;
-    armFocus(document.querySelector<HTMLElement>(opened ? "[data-confirm]" : "[data-open-service]"));
-  }, [currentId, opened]);
+    armFocus(document.querySelector<HTMLElement>("[data-confirm]"));
+  }, [currentId]);
 
   if (!service || !currentId) {
     return (
@@ -125,27 +123,23 @@ export function SignInFlow() {
         <ServiceLogo id={service.id} className="shrink-0" />
         <h1 className="font-display text-4xl text-fg md:text-6xl">Sign in to {service.name}</h1>
       </div>
-      <p className="max-w-xl text-lg text-muted">Sign in on their site, then come back.</p>
       <div className="flex flex-wrap gap-3">
+        <button type="button" data-focus data-confirm data-start className="btn btn-primary" onClick={confirmCurrent}>
+          <Check className="size-4" aria-hidden="true" />
+          I'm signed in
+        </button>
         <a
           data-focus
           data-open-service
           href={service.signin}
           target="_blank"
           rel="noreferrer"
-          className={opened ? "btn btn-line" : "btn btn-primary"}
+          className="btn btn-line"
           onClick={() => markOpened(currentId)}
         >
           Open {service.name}
         </a>
-        {opened ? (
-          <button type="button" data-focus data-confirm className="btn btn-primary" onClick={confirmCurrent}>
-            <Check className="size-4" aria-hidden="true" />
-            I'm signed in
-          </button>
-        ) : null}
       </div>
-      <p className="text-sm text-muted">AllenTV does not see your password.</p>
     </main>
   );
 }
