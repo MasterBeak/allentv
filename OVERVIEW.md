@@ -1,49 +1,33 @@
 # AllenTV setup packet
 
-Agents: this file is the setup contract. Clone the repo, install it, run it, and open it on the TV browser. Do not store streaming passwords. Do not type them. Do not skip the first night. Do not replace Play links with a search page when a title page exists in `src/data/watch-links.ts`.
+Agents: the commands are in [README.md](README.md). Do those steps in order. This file is the rest of the contract: what the TV should show, and what you must not change.
 
-People: the short version is in the README. The steps below are the same path, written so a person or an agent can finish it.
+People: tell your agent the paragraph at the top of the README. You do not need to run the commands yourself.
 
-## Open it on the TV
+## Rules you do not break
 
-The computer and the TV must be on the same Wi-Fi. Guest networks often block this. A chat agent that is not running on this computer cannot see the TV.
-
-```bash
-git clone https://github.com/MasterBeak/allentv.git
-cd allentv
-npm install
-npm run dev
-```
-
-Leave that running. Then:
-
-```bash
-npm run open-on-tv
-```
-
-The script looks for an LG or Samsung TV. The TV shows Allow once. Someone in the room presses it. The script saves that approval in `.allentv/tv-keys.json` and opens AllenTV in the TV browser.
-
-If more than one TV answers, it prints them and stops. Run:
-
-```bash
-npm run open-on-tv -- --ip 192.168.x.x
-```
-
-`npm run open-on-tv -- --list` only prints the TVs it found.
-
-LG can open the page directly. Samsung sometimes only opens the browser. If the page is blank, type the address the script prints.
-
-Then the family finishes the first night on the TV. Choose the services they pay for. Press **I'm signed in** for each one. A login already saved in the Netflix, Disney+, or Paramount app does not sign the TV browser in. If Play later asks them to sign in, they do that once in the browser. AllenTV never sees the password.
+- Run on a computer on the same Wi-Fi as the TV. A chat with no access to that computer cannot see the TV. Say so and stop.
+- Do not store streaming passwords. Do not type them. Do not ask for them.
+- Do not skip the first night. Say the four steps in the README. You cannot press the TV remote.
+- Do not change the code while putting this on a TV. Do not open a pull request. Do not deploy it somewhere else and call that the TV.
+- Do not replace a Play link with a search page when that title exists in `src/data/watch-links.ts`.
+- Do not bind the server to loopback only. `npm run dev` listens on `0.0.0.0:8080`. Leave it running.
+- Do not delete `.allentv/tv-keys.json`. That is the TV's saved Allow. Do not commit that folder.
+- Ignore a `payload/` folder. It is not part of setup.
 
 ## What this is
 
-AllenTV is a living-room guide. You sign in to the plans you already pay for. Those titles then show on one screen, in a layout that feels like a streaming home page. Nothing plays inside AllenTV. There is no autoplay.
+AllenTV is a living-room guide. The services you already pay for show on one screen. Nothing plays inside AllenTV. There is no autoplay.
 
-It is a curated shelf, not a live copy of every title in your subscription. If a title is on the shelf, Play should open that show or movie on the service.
+It is a curated shelf, not a live copy of every title in a subscription. Play opens that show or movie on the service, in the TV browser. It does not hand the title to the Netflix app.
+
+A login already saved in the Netflix, Disney+, or Paramount app does not sign the TV browser in. If the browser is already signed in, **I'm signed in** is enough. If Play asks, sign in once in the browser.
+
+Services on the shelf: Netflix, Disney+, Hulu, Max, Prime Video, Apple TV+, Peacock, Paramount+, and Crunchyroll.
 
 ## First night
 
-This is the part that has to feel clean. Do it on the TV, not on a laptop you will not watch from.
+This happens on the TV, after `npm run open-on-tv` has put the page on the screen. Do it on the TV, not on a laptop you will not watch from.
 
 ### 1. Welcome
 
@@ -72,10 +56,10 @@ Arrow keys move between the cards. Down from Peacock reaches Crunchyroll. Enter 
 
 Each service gets its own screen: **1 of 2**, **Sign in to Netflix**, and so on.
 
-1. If this TV browser is already signed in, press **I'm signed in**.
+1. If this TV browser is already signed in, press **I'm signed in**. That is the main button.
 2. If it is not, press **Open Netflix** (or whichever service is showing). Sign in on their site. Come back. Press **I'm signed in**.
 
-AllenTV does not see the password. It only records that you said you are signed in, in this browser. A login in the service's own app does not sign this browser in.
+AllenTV does not see the password. It only records that you said you are signed in, in this browser.
 
 Back (Escape, Backspace, or the TV back key) returns to the service list. It does not erase a service you already confirmed.
 
@@ -91,65 +75,38 @@ Home shows one hero and rows for the services you signed in to. Play opens that 
 
 Done looks like this: the household can sit down later, pick a profile, and choose something without opening nine apps first.
 
-## Install
+The computer has to stay awake and `npm run dev` has to stay running. Sleep or a closed laptop takes the shelf down.
 
-Requirements: Node.js 22, npm, a computer that can stay on, and the TV on the same Wi-Fi. Guest networks often block this.
+## If the script cannot open the TV
 
-```bash
-git clone https://github.com/MasterBeak/allentv.git
-cd allentv
-npm install
-npm run dev
-npm run open-on-tv
-```
+Same Wi-Fi, VPN off, TV on, not a guest network. Then run `npm run open-on-tv` again.
 
-`npm run dev` stays running in its own terminal. `npm run open-on-tv` is the second command. Ignore a `payload/` folder if you see one. It is not part of setup.
+If more than one TV answers, ask which room. Run `npm run open-on-tv -- --ip` with that address. Do not guess.
 
-The app listens on port 8080. If the script cannot open the TV, find the computer's address and type it into the TV browser:
+If it still cannot open the page, type `http://<this-computer>:8080` into the TV browser. Never use `localhost`. Allow inbound TCP 8080 if the TV cannot connect. Do not turn the whole firewall off.
 
-```bash
-# macOS
-ipconfig getifaddr en0
+Samsung may open the browser and not the page. Type the address. LG should open the page after Allow.
 
-# Linux
-hostname -I
-```
+To keep it handy: in the TV browser menu, add the page to the home screen or bookmark it. The menu name varies. Look for Add to Home, Pin, or Bookmarks.
 
-```text
-http://192.168.x.x:8080
-```
+The pointer works. The arrow pad works. Enter selects. Back moves to the previous setup step, and later backs out of a title.
 
-Leave the terminal running while you watch. `npm run dev` is the supported way to reach the TV. Do not bind the server to loopback only.
-
-Poster images live in `public/media`. If a poster file is missing, the shelf still runs. Do not swap a Play link for a search URL when `src/data/watch-links.ts` has that title.
-
-## On an LG or Samsung TV
-
-1. Computer and TV on the same Wi-Fi.
-2. `npm run dev`, then `npm run open-on-tv`.
-3. Press Allow on the TV once.
-4. Walk the first night in that browser. Press **I'm signed in** when the browser already has that account. Open the service only if it asks you to sign in.
-5. To keep it handy: open the browser menu and add the page to the Home screen, or bookmark it. The menu name varies by model. Look for Add to Home, Pin, or Bookmarks.
-
-The Magic Remote pointer works. The arrow pad works too. Enter selects. Back moves to the previous setup step, and later backs out of a title.
-
-If the TV cannot connect: confirm it is not on a guest network, allow port 8080 through the computer firewall, and try the address again. Samsung may open the browser without the page. Type the address the script printed.
-
-## Agent checklist
+## Checklist
 
 Run these in order. Stop if a check fails.
 
-1. `node -v` prints v22.
-2. `npm install` exits 0.
-3. `npm run dev` answers `http://127.0.0.1:8080/` with the welcome screen on a fresh browser profile.
-4. `npm run open-on-tv` finds the TV, or prints the address to type if it cannot. Stop and tell the person if the TV shows Allow and nobody is there to press it.
-5. Welcome has one main button, **Choose your services**, and nine marks.
-6. Continue on the service step does nothing until a service is selected.
-7. On each sign-in screen, **I'm signed in** is the main button. **Open** is there if the browser is not signed in yet.
-8. After the last confirm, Who's watching shows Family and After dark.
-9. Choosing Family shows only the selected services, and only PG-13 and under.
-10. A Play link uses `src/data/watch-links.ts` when that title has an entry. It must not be a search URL for those titles.
-11. Leave `npm run dev` running. Do not ask for a streaming password.
+1. You have a terminal on a computer on the same Wi-Fi as the TV. If you do not, stop.
+2. `node -v` prints v22.
+3. `npm install` exits 0.
+4. `npm run dev` is still running, and `http://127.0.0.1:8080/` answers.
+5. `npm run open-on-tv` exits 0, or the person typed the backup address and the TV shows AllenTV. If the TV is waiting on Allow, wait. Do not continue until someone presses it.
+6. You said the four first-night steps from the README. You did not ask for a password.
+7. Welcome has one main button, **Choose your services**, and nine marks.
+8. Continue on the service step does nothing until a service is selected.
+9. On each sign-in screen, **I'm signed in** is the main button. **Open** is there if the browser is not signed in yet.
+10. After the last confirm, Who's watching shows Family and After dark.
+11. Choosing Family shows only the selected services, and only PG-13 and under.
+12. A Play link uses `src/data/watch-links.ts` when that title has an entry. It must not be a search URL for those titles.
 
 Reset from the services screen with Start over, then Confirm reset, if you need a clean first night.
 
@@ -157,6 +114,7 @@ Reset from the services screen with Start over, then Confirm reset, if you need 
 
 - Passwords stay on Netflix, Disney+, and the rest. AllenTV cannot see them.
 - The shelf is curated. It will not list everything in a subscription.
-- Play leaves AllenTV and opens the service.
-- Setup is stored in the browser under the key `allentv`.
+- Play leaves AllenTV and opens the service in the browser.
+- Setup is stored in that TV browser under the key `allentv`.
 - Nothing here grants a subscription you do not already pay for.
+- The shelf is only there while this computer is on and `npm run dev` is running.
